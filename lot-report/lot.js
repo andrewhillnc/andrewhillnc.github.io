@@ -164,7 +164,7 @@
   $('lr-form').addEventListener('submit', async function (e) {
     e.preventDefault();
     var a = parse($('lr-q').value), me = ++run;
-    $('lr-out').hidden = true; $('lr-pick').hidden = true; report = null;
+    $('lr-out').hidden = true; $('lr-pick').hidden = true; report = null; $('lr-home').value = $('lr-q').value.trim();
     if (!a) return say('Enter a street number and name, such as 4800 Six Forks Rd, Raleigh.');
     say('Looking up the county record...');
     try {
