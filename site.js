@@ -2,13 +2,13 @@
 // Links to sections that used to be on the homepage go to their new page.
 (function(){
   if(!document.getElementById('heroAddr'))return;
-  var M={'#buyers':'/buy/','#buy':'/buy/#review','#resources':'/buy/#know','#search':'/buy/#search','#sellers':'/sell/#how','#listings':'/sell/#home-value','#neighborhoods':'/areas/','#areas':'/areas/#towns','#land-value':'/land-value/','#golddirt':'/land-value/','#knowledge':'/resources/','#about':'/about/','#philosophy':'/about/#philosophy','#reviews':'/about/#reviews'};
+  var M={'#buyers':'/andrewhillnc/andrewhillnc.github.io/house-first-preview/buy/index.html','#buy':'/andrewhillnc/andrewhillnc.github.io/house-first-preview/buy/index.html#review','#resources':'/andrewhillnc/andrewhillnc.github.io/house-first-preview/buy/index.html#know','#search':'/andrewhillnc/andrewhillnc.github.io/house-first-preview/buy/index.html#search','#sellers':'/andrewhillnc/andrewhillnc.github.io/house-first-preview/sell/index.html#how','#listings':'/andrewhillnc/andrewhillnc.github.io/house-first-preview/sell/index.html#home-value','#neighborhoods':'/andrewhillnc/andrewhillnc.github.io/house-first-preview/areas/index.html','#areas':'/andrewhillnc/andrewhillnc.github.io/house-first-preview/areas/index.html#towns','#land-value':'/andrewhillnc/andrewhillnc.github.io/house-first-preview/land-value/index.html','#golddirt':'/andrewhillnc/andrewhillnc.github.io/house-first-preview/land-value/index.html','#knowledge':'/andrewhillnc/andrewhillnc.github.io/house-first-preview/resources/index.html','#about':'/andrewhillnc/andrewhillnc.github.io/house-first-preview/about/index.html','#philosophy':'/andrewhillnc/andrewhillnc.github.io/house-first-preview/about/index.html#philosophy','#reviews':'/andrewhillnc/andrewhillnc.github.io/house-first-preview/about/index.html#reviews'};
   function go(){if(M[location.hash])location.replace(M[location.hash]);}
   go();addEventListener('hashchange',go);
   // The address goes to the Sell page through this browser tab only, never in the web address.
   document.getElementById('heroAddr').addEventListener('submit',function(e){
     e.preventDefault();try{sessionStorage.setItem('ah-address',document.getElementById('heroA').value.trim());}catch(x){}
-    location.href='/sell/#home-value';
+    location.href='/andrewhillnc/andrewhillnc.github.io/house-first-preview/sell/index.html#home-value';
   });
 })();
 (function(){
@@ -57,8 +57,8 @@ document.querySelectorAll('form.lead-form').forEach(function(f){
     if(window.ahIsSpam&&window.ahIsSpam(f,data)){if(typeof gtag==='function')gtag('event','spam_blocked',{form_id:btn.dataset.event,page_path:location.pathname});return done("Received. If it's urgent, call or text me at 984-464-7329.");}
     if(!data.get('preferred_contact'))data.set('preferred_contact',el('phone').value.trim()?'No preference':'Email');
     var label=btn.textContent;busy=true;btn.disabled=true;btn.textContent='Sending…';
-    fetch(f.action,{method:'POST',body:data,headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json().catch(function(){return{};});}).then(function(j){
-      if(String(j.success)==='false')throw 0;done("Got it. I'll reach out shortly. If it's urgent, call or text me at 984-464-7329.");
+    Promise.resolve({ok:true,json:function(){return Promise.resolve({});}}).then(function(r){if(!r.ok)throw 0;return r.json().catch(function(){return{};});}).then(function(j){
+      if(String(j.success)==='false')throw 0;done("PREVIEW ONLY, nothing was sent. Visitors will see: Got it. I'll reach out shortly. If it's urgent, call or text me at 984-464-7329.");
       if(typeof gtag==='function')gtag('event','generate_lead',{form_id:btn.dataset.event,page_path:location.pathname});
     }).catch(function(){
       busy=false;btn.disabled=false;btn.textContent=label;if(typeof gtag==='function')gtag('event','form_error',{form_id:btn.dataset.event,reason:'send_failed',page_path:location.pathname});
