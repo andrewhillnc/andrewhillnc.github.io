@@ -56,7 +56,7 @@ header.scrolled{background:rgba(10,10,11,.92);backdrop-filter:blur(10px);border-
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:140px 0 100px}
-.hero-bg{position:absolute;inset:0;background:url('/images/home/hero-background.jpg') center/cover no-repeat}
+.hero-bg{position:absolute;inset:0;background:url('/andrewhillnc/andrewhillnc.github.io/easier-site-preview/images/home/hero-background.jpg') center/cover no-repeat}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,11,.55),rgba(10,10,11,.72) 60%,var(--black))}
 .hero-inner{position:relative;z-index:2;max-width:880px;padding:0 28px}
 .hero .eyebrow{color:var(--silver)}
@@ -92,7 +92,7 @@ header.scrolled{background:rgba(10,10,11,.92);backdrop-filter:blur(10px);border-
 .spec-row span{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:8px 0}
 
 /* ---------- philosophy band ---------- */
-.philosophy{position:relative;text-align:center;padding:170px 0;background:url('/images/home/philosophy-background.jpg') center/cover no-repeat fixed}
+.philosophy{position:relative;text-align:center;padding:170px 0;background:url('/andrewhillnc/andrewhillnc.github.io/easier-site-preview/images/home/philosophy-background.jpg') center/cover no-repeat fixed}
 @media (hover:none){.philosophy{background-attachment:scroll}}
 .philosophy::after{content:"";position:absolute;inset:0;background:rgba(10,10,11,.82)}
 .philosophy .inner{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:0 28px}
@@ -189,7 +189,7 @@ header.scrolled{background:rgba(10,10,11,.92);backdrop-filter:blur(10px);border-
 .area-list span:last-child{border-right:none}
 
 /* ---------- search / IDX ---------- */
-.search{position:relative;text-align:center;padding:170px 0;background:url('/images/home/search-background.jpg') center/cover no-repeat}
+.search{position:relative;text-align:center;padding:170px 0;background:url('/andrewhillnc/andrewhillnc.github.io/easier-site-preview/images/home/search-background.jpg') center/cover no-repeat}
 .search::after{content:"";position:absolute;inset:0;background:rgba(10,10,11,.8)}
 .search .inner{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 28px}
 .search h2{font-size:clamp(34px,4vw,52px);margin-top:18px}
@@ -340,7 +340,7 @@ main .wrap a:not(.btn-lux):not(.ph-card):not(.area-tile){text-decoration:underli
 .two .btn-lux,.two .more-link{margin-top:20px}.two .more-link{display:inline-block}
 .src{font-size:14px;color:var(--dim);margin-top:10px}
 /* first screen */
-.hero2{padding:56px 0 48px;background:linear-gradient(rgba(10,10,11,.62),rgba(10,10,11,.86)),#0a0a0b url('/images/home/hero-background.jpg') center/cover no-repeat}
+.hero2{padding:56px 0 48px;background:linear-gradient(rgba(10,10,11,.62),rgba(10,10,11,.86)),#0a0a0b url('/andrewhillnc/andrewhillnc.github.io/easier-site-preview/images/home/hero-background.jpg') center/cover no-repeat}
 .hero2 .wrap{max-width:820px}
 .hero2 h1{font-size:clamp(38px,6vw,64px);line-height:1.05}.hero2 h1 span{display:block;font:500 clamp(17px,2vw,21px)/1.4 'Jost',sans-serif;color:var(--silver);margin-top:6px}
 .hero2 .lead{font-size:clamp(18px,2vw,21px);margin:16px 0 22px;max-width:46ch;color:#f1f2f4}
