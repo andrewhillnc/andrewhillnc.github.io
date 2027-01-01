@@ -400,3 +400,5 @@ main .wrap a.big-contact{display:flex;align-items:center;justify-content:center;
 .reach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 26px}main .wrap .reach a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:92px;padding:10px;background:#fff;color:#0a0a0b;border-radius:8px;font-size:23px;font-weight:500;line-height:1.25;text-decoration:none}.reach span{font-size:15px;font-weight:400;overflow-wrap:anywhere}
 @media(max-width:760px){.hero3{padding-bottom:26px}.hero-photo{height:min(46vh,370px)}.hero-body{padding-top:14px}.reach{grid-template-columns:1fr 1fr}.reach a:last-child{grid-column:1/-1}}
 @media(max-width:680px){main .wrap a.big-contact{display:none}.hero-body .lead-cta{margin-bottom:16px}.quick .btn-lux{padding:8px 4px;font-size:15.5px}}
+
+.rv-src{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(24px,2.6vw,30px);line-height:1.2;margin:34px 0 16px}
