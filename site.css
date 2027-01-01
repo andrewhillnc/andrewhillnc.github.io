@@ -402,3 +402,4 @@ main .wrap a.big-contact{display:flex;align-items:center;justify-content:center;
 @media(max-width:680px){main .wrap a.big-contact{display:none}.hero-body .lead-cta{margin-bottom:16px}.quick .btn-lux{padding:8px 4px;font-size:15.5px}}
 
 .rv-src{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(24px,2.6vw,30px);line-height:1.2;margin:34px 0 16px}
+.hero-body .rate{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 14px;font-size:17px}.hero-body .rate a{padding:4px 0;background:none;border-radius:0}
