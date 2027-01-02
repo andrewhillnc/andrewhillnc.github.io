@@ -30,11 +30,11 @@
 <header class="sh" id="hdr"><div class="sh-in">
 <a class="sh-brand" href="/" aria-label="Andrew Hill, DASH Carolina, home page"><b>Andrew Hill</b><img src="/images/dash-logo.svg" width="84" height="28" alt="DASH Carolina"></a>
 <button class="sh-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
-<nav id="navLinks" aria-label="Main"><a href="/buy/">Buy</a><a href="/sell/">Sell</a><a href="/invest/">Invest</a><a href="/areas/">Communities</a><a href="/resources/">Resources</a><a href="/about/">About</a><a class="sh-contact" href="/#contact">Contact</a></nav>
+<nav id="navLinks" aria-label="Main"><a href="/buy/">Buy</a><a href="/sell/">Sell</a><a href="/invest/">Invest</a><a href="/areas/">Communities</a><a href="/land-value/#map">Land Value Map</a><a href="/resources/">Resources</a><a href="/about/">About</a><a class="sh-contact" href="/#contact">Contact</a></nav>
 </div></header>
 <!-- /shared:header -->
 <main id="main">
-<section id="land-value"><div class="wrap jumpbtn"><a class="btn-lux fill track" data-event="lot_report_cta" href="/lot-report/">Look up one address</a></div>
+<section id="land-value"><div class="wrap jumpbtn"><a class="btn-lux fill track" data-event="map_jump" href="#map">Go to the map</a> <a class="btn-lux track" data-event="lot_report_cta" href="/lot-report/">Look up one address</a></div>
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Public Tax Data, Explained</p>
@@ -46,7 +46,7 @@
     <div class="spotlight">
       <div class="spot-body" style="padding:48px 44px">
         <p class="eyebrow">What I Mean By It</p>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;margin:10px 0 18px">Sometimes the land is the asset.</h3>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;margin:10px 0 18px">Sometimes the land is the asset.</h2>
         <p style="margin:0 0 16px">On some properties, the county values the land above the house on it. These are lots where you can take down the existing home and build something worth meaningfully more, or buy land whose value comes from its location more than from the house on it. Inside the Beltline, whole streets have been rebuilt this way, one teardown at a time.</p>
         <p style="margin:0 0 16px">When I evaluate this kind of property, I look at the lot: the street, the setbacks, the trees, the lot width, what's been built two doors down, and what nearby lots have sold for. A dated ranch on the right street can be a better buy than a renovated showpiece on the wrong one.</p>
         <p style="margin-top:22px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9aa0ab;font-weight:600">Why County Tax Appraisals</p><p style="margin:0 0 16px">Every county in North Carolina splits a property's appraisal into two public numbers: the land and the improvements on it. The land number is the one I track. It comes from the same methodology applied to every parcel in the county, it's public record anyone can look up, and it updates on the county's revaluation cycle, which makes it the one consistent yardstick for what the ground itself contributes.</p><p style="margin:0 0 16px">It is not a market price. Appraisals lag the market, sometimes by years, so treat the number as a starting point for comparing lots, never as what a property will sell for. For any specific parcel, I pull the current county number and walk you through what it means for that lot.</p><p style="margin:0;font-size:13px;opacity.7">Every parcel is its own case: zoning, overlay districts, setbacks, and lot conditions all change the math. Talk to the town and the right licensed professionals before you plan to build.</p>
@@ -65,11 +65,11 @@
     <div  style="margin-top:64px">
       <div class="sec-head" style="margin-bottom:34px">
         <p class="eyebrow">The Land Value Map</p>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:500;margin:8px 0 14px">Appraised Land Value, Mapped.</h3>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:500;margin:8px 0 14px">Appraised Land Value, Mapped.</h2>
         <p style="max-width:680px;margin:0 auto;opacity:.85">Per-acre land values from county tax appraisals, plotted across the Triangle. Every marker works the same way: tap it and you get the area name, the appraised range from public records, and my note on the ground itself.</p>
       </div>
 
-      <div style="border:1px solid var(--line);background:var(--coal);padding:18px 18px 0">
+      <div id="map" class="mapbox" style="border:1px solid var(--line);background:var(--coal);padding:18px 18px 0">
         <div id="dirtLeaflet" style="display:none;height:600px;width:100%"></div>
         <svg id="dirtMap" viewBox="0 0 900 830" width="900" height="830" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the Raleigh Triangle area with county-appraised land values per acre" style="width:100%;height:auto;display:block">
           <g>
@@ -615,7 +615,7 @@
               html: '\u25cf', iconSize:[31,31], iconAnchor:[15,15]}), zIndexOffset:-500}).addTo(map);
             cm.bindPopup('<strong style="font-size:14px">' + c[1] + '</strong><br>' +
               '<span style="font-size:14px">Typical county tax appraisal across the area: <strong>' + TIER[c[0]].replace(' \u00b7 appraised land','') + '</strong></span><br>' +
-              '<span style="font-size:13px;opacity:.75">Citywide baseline. Individual neighborhoods vary; diamonds mark the ones that appraise higher.</span>', {autoPan:true, maxWidth:260});
+              '<span style="font-size:13px;opacity:.75">Citywide baseline. Individual neighborhoods vary; diamonds mark the ones that appraise higher.</span>', {autoPan:true, maxWidth:Math.min(260,leafEl.clientWidth-84)});
             cm.on('click', function(){ show(c[0], c[1], 'Citywide baseline from county tax appraisals.'); });
             cm.bindTooltip(c[1] + ': ' + TIER[c[0]].replace(' \u00b7 appraised land',''));
           });
@@ -627,7 +627,7 @@
               html: '\u25c6', iconSize:[20,20], iconAnchor:[10,10]}), zIndexOffset:500}).addTo(map);
             m.bindPopup('<strong style="font-size:14px">' + d[1] + '</strong><br>' +
               '<span style="font-size:14px">County tax appraisal: <strong>' + TIER[d[0]].replace(' \u00b7 appraised land','') + '</strong></span><br>' +
-              '<span style="font-size:13px;opacity:.75">' + d[4] + '</span>', {autoPan:true, maxWidth:260});
+              '<span style="font-size:13px;opacity:.75">' + d[4] + '</span>', {autoPan:true, maxWidth:Math.min(260,leafEl.clientWidth-84)});
             m.on('click', function(){ show(d[0], d[1], d[4]); });
             m.bindTooltip(d[1] + ': ' + TIER[d[0]].replace(' \u00b7 appraised land',''));
           });
@@ -649,6 +649,7 @@
       // Load the live map only when the reader nears it, so the 2+ MB boundary
       // download and map scripts don't compete with the top of the page.
       var mapWrap = svgEl.parentNode || svgEl;
+      mapWrap.scrollLeft = (mapWrap.scrollWidth - mapWrap.clientWidth) * .55;
       if('IntersectionObserver' in window){
         var mapIO = new IntersectionObserver(function(entries){
           if(entries.some(function(e){ return e.isIntersecting; })){ mapIO.disconnect(); loadLeaflet(); }
@@ -663,7 +664,7 @@
     <div  style="margin-top:64px">
       <div class="sec-head" style="margin-bottom:30px">
         <p class="eyebrow">The Data</p>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:500;margin:8px 0 14px">What the Numbers Mean</h3>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:500;margin:8px 0 14px">What the Numbers Mean</h2>
         <p style="max-width:680px;margin:0 auto;opacity:.85">What the county's land numbers mean in practice: five very different kinds of ground, and what each one lets you do.</p>
       </div>
       <div class="lv-regions"><div class="lv-region"><h4>$1M+ per acre</h4><p class="lv-bracket">The land outvalues most houses standing on it. Teardown-and-rebuild math can genuinely work here, buyers compete for the ground itself, and a dated house in good repair can be a better buy than a renovated one, because what you’re really buying is the lot.</p></div><div class="lv-region"><h4>$500K–$999K per acre</h4><p class="lv-bracket">Rebuild versus renovate is a live question. Some owners in this range add on or rebuild. What a lot allows depends on its zoning, setbacks and site conditions, so confirm that with the town first. Run both budgets before deciding, because the land carries a large share of the value.</p></div><div class="lv-region"><h4>$250K–$499K per acre</h4><p class="lv-bracket">The house carries most of the price here. Renovation is usually how owners add value here, and the condition of the house matters more than it does on pricier land.</p></div><div class="lv-region"><h4>$100K–$249K per acre</h4><p class="lv-bracket">Your dollars buy space. Bigger lots, room for additions or an accessory dwelling where zoning allows, and usually more land for the money. Check what is being built nearby, because new development changes values in this bracket more than in the others.</p></div><div class="lv-region"><h4>Under $100K per acre</h4><p class="lv-bracket">Mostly acreage and rural land, often with wells and septic systems. Due diligence shifts from the house to the ground: soil and perc tests, easements, road frontage, and what the county will let you do with it.</p></div></div><p style="text-align:center;margin:26px auto 0;max-width:640px;font-size:14px;opacity:.8">All figures are per-acre appraised land value from county tax records. Don’t see your neighborhood? <a href="/#contact" style="color:inherit;text-decoration:underline">Ask me</a>. I’ll pull the county number for any area.</p>
@@ -681,7 +682,7 @@
 <!-- shared:footer -->
 <footer class="sf"><div class="sf-in">
 <div><a href="https://dashcarolina.com" target="_blank" rel="noopener"><img src="/images/dash-logo.svg" width="120" height="40" alt="DASH Carolina" loading="lazy"></a><p>Brokered by DASH Carolina<br>4800 Six Forks Rd, Ste 210, Raleigh, NC 27609</p></div>
-<nav aria-label="Footer"><a href="/buy/">Buy</a><a href="/sell/">Sell</a><a href="/invest/">Invest</a><a href="/areas/">Communities</a><a href="/land-value/">Land value map</a><a href="/lot-report/">Lot report</a><a href="/resources/">Resources</a><a href="/about/">About</a><a href="/#contact">Contact</a><a href="/privacy/">Privacy</a></nav>
+<nav aria-label="Footer"><a href="/buy/">Buy</a><a href="/sell/">Sell</a><a href="/invest/">Invest</a><a href="/areas/">Communities</a><a href="/land-value/#map">Land Value Map</a><a href="/lot-report/">Lot report</a><a href="/resources/">Resources</a><a href="/about/">About</a><a href="/#contact">Contact</a><a href="/privacy/">Privacy</a></nav>
 <div><p>Andrew Hill, Broker, DASH Carolina<br>NC license #320882<br><a href="tel:+19844647329">984-464-7329</a><br><a href="mailto:andrew.hill@dashnc.com">andrew.hill@dashnc.com</a></p><p>© 2027 Andrew Hill. Equal Housing Opportunity.</p></div>
 <p class="sf-legal">Andrew Hill is a licensed North Carolina real estate broker, not a home inspector, contractor, engineer, attorney, or lender. Content on this site is general information only and should be verified for any specific property. School assignments are set by each county’s school system and can change.</p>
 </div></footer>

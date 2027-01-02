@@ -7,9 +7,24 @@
   document.querySelectorAll('form.lead-form').forEach(function(f){
     var btn=f.querySelector('button[type="submit"]'),st=f.querySelector('.lf-status'),id=(btn&&btn.dataset.event)||f.id||'lead_form',busy=false;
     function done(t){f.querySelectorAll('input,textarea,select,button,label,details,.lf-row,.lf-note,.lf-hint').forEach(function(x){x.style.display='none';});st.className='lf-status ok';st.textContent=t;st.tabIndex=-1;st.focus();}
+    function name(x){var l=x.labels&&x.labels[0],s=l?(l.firstChild.textContent||l.textContent):(x.getAttribute('aria-label')||x.name);return s.replace(/\s*\(.*\)\s*$/,'').trim();}
+    // Says in words what is missing, marks the fields and moves to the first one.
+    function check(){
+      var bad=[],msg=[];
+      f.querySelectorAll('[aria-invalid=true]').forEach(function(x){x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby');});
+      f.querySelectorAll('input[required],textarea[required],select[required]').forEach(function(x){if(!x.value.trim()){bad.push(x);msg.push('Fill in “'+name(x)+'”.');}});
+      var c=[].slice.call(f.querySelectorAll('[data-one-of]'));
+      if(c.length&&!c.some(function(x){return x.value.trim();})){bad=bad.concat(c);msg.push('Add a phone number or an email so I can reply.');}
+      f.querySelectorAll('input[type=email]').forEach(function(x){if(x.value.trim()&&!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(x.value.trim())){bad.push(x);msg.push('Check the email address.');}});
+      f.querySelectorAll('input[type=tel]').forEach(function(x){var d=x.value.replace(/\D/g,'');if(x.value.trim()&&d.length<10){bad.push(x);msg.push('Check the phone number. It needs 10 digits.');}});
+      if(!bad.length){st.className='lf-status';st.textContent='';return true;}
+      if(!st.id)st.id='lfs'+(++window.ahFormN||(window.ahFormN=1));
+      st.className='lf-status err';st.textContent=msg.join(' ');bad.forEach(function(x){x.setAttribute('aria-invalid','true');x.setAttribute('aria-describedby',st.id);});
+      btn.parentNode.insertBefore(st,btn);bad[0].focus();ev('form_error',{form_id:id,reason:'validation'});return false;
+    }
     f.addEventListener('submit',function(e){
       e.preventDefault();if(busy)return;
-      if(window.ahValidateLeadForm?!window.ahValidateLeadForm(f):!f.reportValidity())return;
+      if(!check())return;
       var d=new FormData(f);if(d.get('_honey'))return;
       // Anything that looks like spam is still delivered, with a note in the subject line.
       if(window.ahIsSpam&&window.ahIsSpam(f,d)){d.set('_subject','[Possible spam] '+(d.get('_subject')||'Website message'));ev('spam_flagged',{form_id:id});}
