@@ -622,6 +622,7 @@
             cm.on('click', function(){ show(c[0], c[1], 'Citywide baseline from county tax appraisals.'); });
             cm.bindTooltip(c[1] + ': ' + TIER[c[0]].replace(' \u00b7 appraised land',''));
           });
+          var DIAMONDS = [];
           DM.forEach(function(d){
             var b = baselineFor(d[2], d[3]);
             if(d[0] !== 'over1m' && TRANK[d[0]] <= TRANK[b[0]]) return; // $1M+ ground always shows; others only when above their area
@@ -633,7 +634,35 @@
               '<span style="font-size:13px;opacity:.75">' + d[4] + '</span>', {autoPan:true, maxWidth:Math.min(260,leafEl.clientWidth-84)});
             m.on('click', function(){ show(d[0], d[1], d[4]); });
             m.bindTooltip(d[1] + ': ' + TIER[d[0]].replace(' \u00b7 appraised land',''));
+            DIAMONDS.push({m:m, d:d, x:0, y:0});
           });
+          // Keep town dots tappable: when one to three diamonds sit on a dot, move them beside it (values and locations are unchanged)
+          function diamondIcon(d, x, y){
+            return L.divIcon({className: PIN[d[0]], html: '\u25c6', iconSize:[20,20], iconAnchor:[10-x,10-y], popupAnchor:[x,y], tooltipAnchor:[x,y]});
+          }
+          function spreadDiamonds(){
+            var want = {};
+            CITY.forEach(function(c){
+              var p = map.latLngToLayerPoint([c[2], c[3]]), near = [];
+              DIAMONDS.forEach(function(o, i){
+                var q = map.latLngToLayerPoint(o.m.getLatLng()), dx = q.x-p.x, dy = q.y-p.y;
+                if(Math.sqrt(dx*dx+dy*dy) < 22) near.push({i:i, dx:dx, dy:dy});
+              });
+              if(!near.length || near.length > 3) return;
+              near.forEach(function(n){ n.a = (Math.abs(n.dx)+Math.abs(n.dy) > 3) ? Math.atan2(n.dy, n.dx) : -Math.PI/4; });
+              near.sort(function(u, v){ return u.a-v.a; });
+              for(var k = 1; k < near.length; k++){ if(near[k].a-near[k-1].a < 1.2) near[k].a = near[k-1].a+1.2; }
+              near.forEach(function(n){
+                if(!want[n.i]) want[n.i] = [Math.round(Math.cos(n.a)*24-n.dx), Math.round(Math.sin(n.a)*24-n.dy)];
+              });
+            });
+            DIAMONDS.forEach(function(o, i){
+              var w = want[i] || [0,0];
+              if(w[0] !== o.x || w[1] !== o.y){ o.x = w[0]; o.y = w[1]; o.m.setIcon(diamondIcon(o.d, w[0], w[1])); }
+            });
+          }
+          map.on('zoomend', spreadDiamonds);
+          spreadDiamonds();
         }).catch(function(){ /* stay on SVG fallback */ });
       }
       function loadLeaflet(){
