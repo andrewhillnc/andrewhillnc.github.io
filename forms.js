@@ -28,7 +28,7 @@
       var d=new FormData(f);if(d.get('_honey'))return;
       // Anything that looks like spam is still delivered, with a note in the subject line.
       if(window.ahIsSpam&&window.ahIsSpam(f,d)){d.set('_subject','[Possible spam] '+(d.get('_subject')||'Website message'));ev('spam_flagged',{form_id:id});}
-      var ok=(f.dataset.done||'Your message was sent to Andrew. He replies himself, usually the same day.')+' For anything urgent, call or text 984-464-7329.';
+      var ok=(f.dataset.done||'Your message was sent to Andrew. He replies himself, within one business day.')+' For anything urgent, call or text 984-464-7329.';
       if(!LIVE){done('Preview only: nothing was sent. On the live site this message reads: “'+ok+'”');return;}
       var label=btn.textContent;busy=true;btn.disabled=true;btn.textContent='Sending…';
       fetch(f.action,{method:'POST',body:d,headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json().catch(function(){return{};});}).then(function(j){
