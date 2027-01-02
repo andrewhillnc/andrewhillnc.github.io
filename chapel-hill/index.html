@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chapel Hill, NC Homes for Sale and Neighborhood Guide</title>
 <meta name="description" content="Homes for sale in Chapel Hill, NC, from Andrew Hill, DASH Carolina: Meadowmont, Southern Village, Governors Club, the county line, and a free market report.">
@@ -128,15 +127,16 @@ footer a{color:var(--silver);text-decoration:none}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/shared.css">
 <script src="/shared.js" defer></script>
+<script src="/forms.js" defer></script>
 </head>
 <body>
 
 <!-- shared:header -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="sh" id="hdr"><div class="sh-in">
-<a class="sh-brand" href="/"><b>Andrew Hill</b><img src="/images/dash-logo.svg" width="96" height="32" alt="DASH Carolina"></a>
+<a class="sh-brand" href="/" aria-label="Andrew Hill, DASH Carolina, home page"><b>Andrew Hill</b><img src="/images/dash-logo.svg" width="84" height="28" alt="DASH Carolina"></a>
 <button class="sh-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
-<nav id="navLinks" aria-label="Main"><a href="/buy/">Buy</a><a href="/sell/">Sell</a><a href="/areas/">Areas</a><a href="/land-value/">Land Value</a><a href="/resources/">Resources</a><a href="/about/">About</a><a class="sh-contact" href="/#contact">Contact</a></nav>
+<nav id="navLinks" aria-label="Main"><a href="/buy/">Buy</a><a href="/sell/">Sell</a><a href="/invest/">Invest</a><a href="/areas/">Communities</a><a href="/resources/">Resources</a><a href="/about/">About</a><a class="sh-contact" href="/#contact">Contact</a></nav>
 </div></header>
 <!-- /shared:header -->
 
@@ -212,7 +212,7 @@ footer a{color:var(--silver);text-decoration:none}
       <div>
         <p class="eyebrow">Free · Sent by Andrew</p>
         <h2>Get the current Chapel Hill market report</h2>
-        <p>Prices here change month to month, so I send current numbers on request instead of posting figures that go out of date. The report includes:</p>
+        <p>Ask for the newest sales and the homes on the market now, and I will send them for the streets you are considering. The report includes:</p>
         <ul>
           <li>Recent sales in the neighborhood you choose</li>
           <li>Homes for sale now and how long they are taking to sell</li>
@@ -222,8 +222,8 @@ footer a{color:var(--silver);text-decoration:none}
       </div>
       <form class="lead-form" action="https://formsubmit.co/ajax/andrew.hill@dashnc.com" method="POST" novalidate>
         <input type="text" name="name" placeholder="Your name" required autocomplete="name" aria-label="Your name">
-        <input type="email" name="email" placeholder="Email" required autocomplete="email" aria-label="Email">
-        <input type="tel" name="phone" placeholder="Phone" autocomplete="tel" aria-label="Phone (optional)">
+        <input type="email" name="email" placeholder="Email" autocomplete="email" aria-label="Email" data-one-of="contact">
+        <input type="tel" name="phone" placeholder="Phone" autocomplete="tel" aria-label="Phone" data-one-of="contact">
         <select name="timeline" aria-label="Buying timeline">
           <option value="">When are you planning to buy? (optional)</option>
           <option>In the next 3 months</option>
@@ -239,14 +239,13 @@ footer a{color:var(--silver);text-decoration:none}
           <option>$1.2M and up</option>
         </select>
         <textarea name="message" rows="3" placeholder="Anything specific? A neighborhood, the school district, Orange vs. Chatham County, or relocating for UNC." aria-label="Message"></textarea>
-        <input type="text" name="searched_for" placeholder="What you searched (optional)" maxlength="120" autocomplete="off" aria-label="What did you search to find me? (optional)">
         <input type="hidden" name="source" value="Chapel Hill page: market report">
         <input type="hidden" name="_subject" value="New BUYER lead: Chapel Hill market report">
         <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false"><input type="hidden" name="_blacklist" value="[url=, [/url], href=, .ru/">
+        <input type="hidden" name="_captcha" value="false">
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <button type="submit" class="btn-lux fill" data-event="lead_submit_ch_report">Send Me the Report</button>
-        <p class="lf-note">This goes straight to me. I send the report myself, usually the same day.</p>
+        <p class="lf-note">This goes straight to me. I send the report myself, usually the same day. <a href="/privacy/">Privacy</a></p>
         <p class="lf-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -330,14 +329,13 @@ footer a{color:var(--silver);text-decoration:none}
           <option>In 3–6 months</option>
           <option>Just curious what it's worth</option>
         </select>
-        <input type="text" name="searched_for" placeholder="What you searched (optional)" maxlength="120" autocomplete="off" aria-label="What did you search to find me? (optional)">
         <input type="hidden" name="source" value="Chapel Hill page: home value">
         <input type="hidden" name="_subject" value="New SELLER lead: Chapel Hill home value">
         <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false"><input type="hidden" name="_blacklist" value="[url=, [/url], href=, .ru/">
+        <input type="hidden" name="_captcha" value="false">
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <button type="submit" class="btn-lux fill" data-event="lead_submit_ch_value">Send My Home Value</button>
-        <p class="lf-note">I prepare these myself from local sales data. Your information is not shared or sold.</p>
+        <p class="lf-note">I prepare these myself from local sales data. Your information is not shared or sold. <a href="/privacy/">Privacy</a></p>
         <p class="lf-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -351,7 +349,7 @@ footer a{color:var(--silver);text-decoration:none}
     <div style="margin-top:32px">
       <details>
         <summary>What do homes cost in Chapel Hill right now?</summary>
-        <p>Prices change month to month, so I send current numbers on request instead of posting figures that go out of date. <a href="#report">Request the market report</a> and I will send recent sales, homes for sale, and days on market for the area you are considering.</p>
+        <p>Prices vary by street, age and condition, so compare recent sales of similar homes nearby. <a href="#report">Request the market report</a> and I will send recent sales, homes for sale, and days on market for the area you are considering.</p>
       </details>
       <details>
         <summary>Why do Chapel Hill homes in Chatham County cost less in taxes?</summary>
@@ -381,12 +379,12 @@ footer a{color:var(--silver);text-decoration:none}
     <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:20px;padding:0">
       <li><a href="/inside-the-beltline/">Inside the Beltline guide</a></li>
       <li><a href="/north-hills/">North Hills guide</a></li>
-      <li><a href="/cary-apex/">Cary &amp; Apex guide</a></li>
+      <li><a href="/cary-apex/">Cary vs. Apex</a></li>
       <li><a href="/wake-forest/">Wake Forest guide</a></li>
       <li><a href="/holly-springs/">Holly Springs guide</a></li>
       <li><a href="/fuquay-varina/">Fuquay-Varina guide</a></li>
       <li><a href="/mcgees-crossroads/">McGee’s Crossroads guide</a></li>
-      <li><a href="/">Home page and land value map</a></li>
+      <li><a href="/land-value/">Land value map</a></li>
           <li><a href="/durham/">Durham guide</a></li>
     </ul>
   </div>
@@ -396,48 +394,13 @@ footer a{color:var(--silver);text-decoration:none}
 
 <!-- shared:footer -->
 <footer class="sf"><div class="sf-in">
-<div><a href="https://dashcarolina.com" target="_blank" rel="noopener"><img src="/images/dash-logo.svg" width="132" height="44" alt="DASH Carolina" loading="lazy"></a><p>Brokered by DASH Carolina<br>4800 Six Forks Rd, Ste 210, Raleigh, NC 27609</p></div>
-<nav aria-label="Footer"><a href="/buy/">Buy</a><a href="/sell/">Sell</a><a href="/areas/">Areas</a><a href="/land-value/">Land Value</a><a href="/lot-report/">Lot report</a><a href="/resources/">Resources</a><a href="/about/">About</a><a href="/#contact">Contact</a></nav>
-<div><p>Andrew Hill, Broker, DASH Carolina<br><a href="tel:+19844647329">984-464-7329</a><br><a href="mailto:andrew.hill@dashnc.com">andrew.hill@dashnc.com</a></p><p>© 2026 Equal Housing Opportunity</p></div>
+<div><a href="https://dashcarolina.com" target="_blank" rel="noopener"><img src="/images/dash-logo.svg" width="120" height="40" alt="DASH Carolina" loading="lazy"></a><p>Brokered by DASH Carolina<br>4800 Six Forks Rd, Ste 210, Raleigh, NC 27609</p></div>
+<nav aria-label="Footer"><a href="/buy/">Buy</a><a href="/sell/">Sell</a><a href="/invest/">Invest</a><a href="/areas/">Communities</a><a href="/land-value/">Land value map</a><a href="/lot-report/">Lot report</a><a href="/resources/">Resources</a><a href="/about/">About</a><a href="/#contact">Contact</a><a href="/privacy/">Privacy</a></nav>
+<div><p>Andrew Hill, Broker, DASH Carolina<br>NC license #320882<br><a href="tel:+19844647329">984-464-7329</a><br><a href="mailto:andrew.hill@dashnc.com">andrew.hill@dashnc.com</a></p><p>© 2027 Andrew Hill. Equal Housing Opportunity.</p></div>
 <p class="sf-legal">Andrew Hill is a licensed North Carolina real estate broker, not a home inspector, contractor, engineer, attorney, or lender. Content on this site is general information only and should be verified for any specific property. School assignments are set by each county’s school system and can change.</p>
 </div></footer>
-<details class="ah-bar"><summary>Contact Andrew</summary><div class="ah-opts"><a href="tel:+19844647329">Call 984-464-7329</a><a href="sms:+19844647329">Text 984-464-7329</a><a href="mailto:andrew.hill@dashnc.com">Email andrew.hill@dashnc.com</a><a href="/#contact">Send a message</a><a class="track" data-event="bar_home_value" href="/sell/">What's my home worth?</a></div></details>
+<nav class="tapbar" aria-label="Contact Andrew"><a href="tel:+19844647329">Call</a><a href="sms:+19844647329">Text</a><a href="/#contact">Message</a></nav>
 <!-- /shared:footer -->
 
-<script>
-document.querySelectorAll('form.lead-form').forEach(function(formEl){
-  formEl.addEventListener('submit', async function(e){
-    e.preventDefault();
-    if(window.ahValidateLeadForm ? !window.ahValidateLeadForm(formEl) : !formEl.checkValidity()){ if(!window.ahValidateLeadForm) formEl.reportValidity(); return; }
-    var status = formEl.querySelector('.lf-status');
-    var btn = formEl.querySelector('button[type="submit"]');
-    var data = new FormData(formEl);
-    if (data.get('_honey')) return;
-    if (window.ahIsSpam && window.ahIsSpam(formEl, data)) {
-      if (typeof gtag === 'function') gtag('event', 'spam_blocked', { form_id: (btn && btn.dataset.event) || 'lead_form', page_path: location.pathname });
-      formEl.querySelectorAll('input,textarea,select,button,.lf-title,.lf-note').forEach(function(el){ el.style.display = 'none'; });
-      if (status) status.textContent = "Received. If it's urgent, call or text me at 984 \u00b7 464 \u00b7 7329.";
-      return;
-    }
-    var origLabel = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Sending…';
-    try {
-      var res = await fetch(formEl.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
-      if (!res.ok) throw new Error('send failed');
-      var fsJson = await res.json().catch(function(){ return {}; });
-      if (String(fsJson.success) === 'false') throw new Error('not delivered');
-      formEl.querySelectorAll('input,textarea,select,button,.lf-note').forEach(function(el){ el.style.display = 'none'; });
-      status.textContent = "Received. I'll send it over shortly. If it's urgent, call or text me at 984 · 464 · 7329.";
-      if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_id: btn.dataset.event || 'lead_form', page_path: location.pathname });
-    } catch (err) {
-      btn.disabled = false; btn.textContent = origLabel;
-      if (typeof gtag === 'function') gtag('event', 'form_error', { form_id: btn.dataset.event || 'lead_form', reason: 'send_failed', page_path: location.pathname });
-      var parts = ['New lead from Chapel Hill page',''];
-      data.forEach(function(v,k){ if(k.charAt(0) !== '_' && v) parts.push(k.replace('_',' ') + ': ' + v); });
-      status.innerHTML = 'That didn’t go through. <a href="mailto:andrew.hill@dashnc.com?subject=Website%20lead&body=' + encodeURIComponent(parts.join('\n')) + '">Tap here to send it by email instead</a>.';
-    }
-  });
-});
-</script>
 </body>
 </html>

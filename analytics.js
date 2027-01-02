@@ -5,7 +5,8 @@
 
    Events (no form contents, names, phone numbers, emails or addresses are ever sent):
    - page_view       automatic
-   - spam_blocked    a lead form submission stopped by ahIsSpam; form_id
+   - spam_flagged    a submission delivered with a possible-spam note; form_id
+   - search_exit     a link to the DASH Carolina home search
    - generate_lead   each page's form script, only after FormSubmit confirms delivery; form_id names the form
    - form_start      first interaction with a lead form; form_id
    - form_error      reason = validation | send_failed; form_id
@@ -41,15 +42,10 @@
     }
     return ok;
   };
-  /* Spam check for every form.lead-form, run before sending. Flags a
-     submission when it comes in under 3 seconds after the page loads,
-     contains forum-style or HTML links, has Cyrillic or CJK characters,
-     puts a web address in the name field, or has more than 2 links.
-     Flagged submissions are not sent; the visitor still sees Andrew's
-     phone number so a real person has a way to reach him. */
-  var loadedAt = Date.now();
+  /* Spam check for every form.lead-form, run before sending. It flags forum-style or HTML
+     links and a web address in the name field. Flagged messages are still delivered, with
+     "[Possible spam]" in the subject, so a real person is never dropped. */
   window.ahIsSpam = function (form, data) {
-    if (Date.now() - loadedAt < 3000) return true;
     var text = '', name = '';
     data.forEach(function (v, k) {
       if (k.charAt(0) === '_' || typeof v !== 'string') return;
@@ -57,10 +53,7 @@
       if (k === 'name') name = v;
     });
     if (/\[url|\[\/url\]|<a\s|href\s*=/i.test(text)) return true;
-    if (/[\u0400-\u04FF\u3040-\u30FF\u4E00-\u9FFF]/.test(text)) return true;
-    if (/https?:|www\.|\.(ru|com|net|org|xyz|top)\b/i.test(name)) return true;
-    if ((text.match(/https?:\/\//gi) || []).length > 2) return true;
-    return false;
+    return /https?:|www\.|\.(ru|com|net|org|xyz|top)\b/i.test(name);
   };
   document.addEventListener('input', function (e) {
     var el = e.target;
@@ -79,7 +72,7 @@
     if (typeof window.gtag === 'function') window.gtag('event', name, params);
   }
 
-  if (!/X{6}/.test(GA_ID)) {
+  if (!/X{6}/.test(GA_ID) && /(^|\.)andrewhillrealtor\.com$/.test(location.hostname)) { // live domain only
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
@@ -107,6 +100,7 @@
     if (href.indexOf('mailto:') === 0) { track('email_click', { link_url: href.split('?')[0] }); return; }
     if (el.classList.contains('track') && el.dataset.event) track('cta_click', { cta_id: el.dataset.event });
     if (/^https?:\/\//.test(href)) {
+      if (/homes-for-sale-search/.test(href)) track('search_exit', { cta_id: el.dataset.event || '' });
       var host = '';
       try { host = new URL(href).hostname.replace(/^www\./, ''); } catch (err) {}
       if (host && host !== location.hostname.replace(/^www\./, '')) track('outbound_click', { link_domain: host, cta_id: el.dataset.event || '' });
