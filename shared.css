@@ -53,6 +53,7 @@ main table{background:transparent;color:var(--silver)}main th{color:var(--plat)}
 .hero4 .wrap{position:relative;z-index:1;width:100%;padding-bottom:56px;color:#fff}
 .hero4 h1{color:#fff;font-size:clamp(50px,8vw,96px);line-height:.95}.hero4 h1 span{display:block;font:400 clamp(18px,2vw,23px)/1.4 'Jost',sans-serif;margin-top:12px}
 .hero4 .lead{max-width:60ch;margin:16px 0 24px;font-size:clamp(17px,1.7vw,20px);line-height:1.5;color:#fff}
+.hero4 h1,.ptop h1{margin:0}
 .acts{display:flex;flex-wrap:wrap;gap:12px}.hero4 .btn-lux{border-color:#fff;color:#fff}.hero4 .btn-lux.fill,.hero4 .btn-lux:hover{background:#fff;color:#0e0d0b}
 .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none;padding:0;margin:0}.proof b{display:block;font:500 clamp(40px,5vw,60px)/1 'Cormorant Garamond',serif;color:var(--plat)}.proof li{font-size:16.5px}
 .person{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,84px);align-items:center}.person img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top}.person h2,.person h1{margin:0 0 18px}.person p+p{margin-top:14px}.person .proof{margin:32px 0 20px}.person .proof b{font-size:44px}
