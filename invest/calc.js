@@ -14,7 +14,7 @@ if(typeof document!=='undefined')(function(){
   var money=function(v){return(v<0?'-$':'$')+Math.abs(Math.round(v)).toLocaleString('en-US');},pct=function(v){return v===null?'n/a':v.toFixed(1)+'%';},last='';
   function run(){
     var i={},bad=false;
-    f.querySelectorAll('input').forEach(function(x){var v=x.value.trim()===''?0:Number(x.value.replace(/[$,%\s]/g,''));var no=!isFinite(v)||v<0||(x.dataset.max&&v>+x.dataset.max);x.setAttribute('aria-invalid',no);if(no)bad=true;i[x.name]=v;});
+    f.querySelectorAll('input').forEach(function(x){var v=x.value.trim()===''?0:Number(x.value.replace(/[$,%\s]/g,''));var no=!isFinite(v)||v<0||!!(x.dataset.max&&v>+x.dataset.max);x.setAttribute('aria-invalid',no);if(no)bad=true;i[x.name]=v;});
     if(!i.term||!i.price)bad=true;
     var msg=document.getElementById('calcMsg');msg.textContent=bad?'Check the highlighted numbers. Price and loan term are needed, percentages run from 0 to 100, and nothing can be negative.':'';
     var o=bad?null:compute(i),S=function(id,v){document.getElementById(id).textContent=v;};
