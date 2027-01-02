@@ -23,6 +23,7 @@
 
 <link rel="stylesheet" href="/shared.css">
 <script src="/shared.js" defer></script>
+<script src="/forms.js" defer></script>
 </head>
 <body>
 <!-- shared:header -->
@@ -165,6 +166,7 @@
           <p class="eyebrow" id="dmTier" style="margin:0 0 6px">Tap a marker</p>
           <p id="dmName" style="font-family:'Cormorant Garamond',serif;font-size:24px;margin:0 0 8px">The Land Value Map</p>
           <p id="dmNote" style="margin:0;font-size:14px;opacity.8">The larger dots are towns and areas of Raleigh: tap one for the typical appraised land value across that area. The diamonds are neighborhoods whose county appraisal runs above their town's. Tap anything for the number.</p>
+          <p style="margin:14px 0 0"><a class="more-link" href="#ask-area">Ask me about this area</a></p>
           <p id="dmGuide" style="margin:14px 0 0;display:none"><a class="track" data-event="map_guide_click" href="#" style="color:var(--plat);font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px"></a></p>
         </div>
       </div>
@@ -481,6 +483,7 @@
       function show(tier, name, note){
         tierEl.textContent = TIER[tier]; tierEl.style.color = PANEL[tier];
         nameEl.textContent = name; noteEl.textContent = note;
+        var aa=document.getElementById('askArea'); if(aa) aa.value = name;
         if(!guideP) return;
         var key = String(name).split(': ')[0];
         var g = GUIDE[key] || (key.indexOf('ITB Core') === 0 ? GUIDE['ITB Core'] : null);
@@ -659,6 +662,19 @@
       else window.addEventListener('load', loadLeaflet);
     })();
     </script>
+
+    <div class="mapask split2" id="ask-area"><div><h2>Ask me about this area</h2><p>Tap a marker and its name fills in here. I will reply with the county land figures for the streets you are considering and recent sales nearby.</p></div><form class="lead-form" action="https://formsubmit.co/ajax/andrew.hill@dashnc.com" method="POST" novalidate>
+<label>Area, street or address<input type="text" name="area" id="askArea" required></label>
+<label>Your name<input type="text" name="name" required autocomplete="name"></label>
+<div class="lf-row"><label>Phone<input type="tel" name="phone" autocomplete="tel" data-one-of="contact"></label>
+<label>Email<input type="email" name="email" autocomplete="email" data-one-of="contact"></label>
+<p class="lf-hint">Phone or email. One is enough.</p></div>
+<label>What would you like to know? (optional)<textarea name="message" rows="3"></textarea></label>
+<input type="hidden" name="source" value="Land Value Map: area question"><input type="hidden" name="_subject" value="New question from the Land Value Map"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="btn-lux fill" data-event="map_area_question">Ask About This Area</button>
+<p class="lf-note">I reply myself, usually the same day. By sending this you agree that I may contact you about your request. <a href="/privacy/">Privacy</a></p>
+<p class="lf-status" role="status" aria-live="polite"></p>
+</form></div>
 
     <!-- LAND VALUE GRID -->
     <div  style="margin-top:64px">
