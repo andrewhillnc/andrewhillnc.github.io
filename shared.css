@@ -120,3 +120,9 @@ main table{background:transparent;color:var(--silver)}main th{color:var(--plat)}
 .prose2 h3{margin:28px 0 8px}.prose2 p{margin:0 0 14px}.prose2 .lead2{font-size:19px;color:var(--plat)}.prose2 ul{margin:0;padding-left:20px}.prose2 li{margin:0 0 8px}
 .res-jump{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:0 0 20px}
 .out .btn-lux.fill{background:#fff!important;color:#0e0d0b!important;border-color:#fff!important}
+
+/* buy page */
+.six{gap:40px 48px}.six h3{margin:0 0 8px}.acts .quiet{align-self:center;min-height:44px;display:inline-flex;align-items:center;margin-left:10px}
+.dark .own{margin:0}.dark .own blockquote{color:#fff}.dark .own figcaption{color:#cfcabf}
+.endcta h2{margin-bottom:18px}
+@media(max-width:600px){.acts .quiet{margin-left:0;width:100%}}
